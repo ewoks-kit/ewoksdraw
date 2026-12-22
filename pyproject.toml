@@ -23,7 +23,7 @@ classifiers = [
 requires-python = ">=3.10"
 dependencies = [
     "defusedxml",
-    "ewokscore==5.1.0rc10",
+    "ewokscore>=5.1.0rc10",
     "reportlab",
     "typing-extensions; python_version < '3.11'",
     "xmltodict",
@@ -106,7 +106,7 @@ platforms = ["linux-64", "osx-64", "osx-arm64", "win-64"]
 [tool.pixi.pypi-dependencies]
 ewoksdraw = { path = ".", editable = true }
 # Opt in to prereleases only for the required Ewoks dependencies.
-ewokscore = "==5.1.0rc4"
+ewokscore = ">=5.1.0rc10"
 ewoksutils = ">=2.0.0rc2"
 
 [tool.pixi.pypi-options]
