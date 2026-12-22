@@ -27,7 +27,6 @@ editable mode. Release wheels are not used for this checkout.
 pixi run test
 pixi run test-lowest
 pixi run lint
-pixi run typecheck
 pixi run full-ci
 ```
 

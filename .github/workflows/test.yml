@@ -93,7 +93,22 @@ jobs:
 
   # Run linter / checks
   checks:
-    uses: ewoks-kit/.github/.github/workflows/python-check.yml@main
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/setup-pixi
+        with:
+          environments: lint
+
+      - name: format check
+        run: pixi run format-check
+
+      - name: ruff check
+        run: pixi run ruff
+
+      - name: mypy
+        run: pixi run mypy
 
   # Single stable check for branch protection: aggregates all other jobs so
   # branch protection never needs updating when jobs/matrix entries change.
