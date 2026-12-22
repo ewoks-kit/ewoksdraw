@@ -2,6 +2,10 @@ name: Release
 
 on:
   workflow_dispatch:
+    inputs:
+      use-test-pypi:
+        type: boolean
+        description: Release on TestPyPI instead of PyPI
 
 jobs:
   # Build the wheels + sdist and run the tests on them
@@ -12,6 +16,7 @@ jobs:
   # Publish package to TestPyPI
   publish-testpypi:
     needs: tests
+    if: ${{ github.event.inputs.use-test-pypi == 'true' }}
     runs-on: ubuntu-latest
     environment:
       name: release
@@ -29,6 +34,7 @@ jobs:
   # Publish package to PyPI
   publish-pypi:
     needs: tests
+    if: ${{ github.event.inputs.use-test-pypi == 'false' }}
     runs-on: ubuntu-latest
     environment:
       name: release
