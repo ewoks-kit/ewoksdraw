@@ -10,64 +10,46 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: PyO3/maturin-action@v1
+      - uses: ./.github/actions/setup-pixi
         with:
-          command: sdist
-          args: --out dist
+          environments: build
+
+      - run: pixi run -e build maturin-sdist
 
       - uses: actions/upload-artifact@v7
         with:
           name: dist-sdist
           path: dist/
+          if-no-files-found: error
 
   # Build every wheel from the source distribution that will be published.
   # The wheels are abi3 (cp310-abi3): they work with any Python >= 3.10,
   # so they do not need to be built per Python version.
   wheels:
-    name: Wheel from sdist (${{ matrix.os }})
-    needs: sdist
+    name: Wheel (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: ubuntu-latest # x86_64
-            manylinux: auto
-          - os: ubuntu-24.04-arm # aarch64
-            manylinux: auto
-          - os: windows-latest
-            manylinux: "off"
-          - os: macos-15-intel # x86_64
-            manylinux: "off"
-          - os: macos-latest # arm64
-            manylinux: "off"
+        os:
+          - ubuntu-latest # x86_64
+          - ubuntu-24.04-arm # aarch64
+          - windows-latest
+          - macos-15-intel # x86_64
+          - macos-latest # arm64
     steps:
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
+      - uses: actions/checkout@v7
 
-      - uses: actions/download-artifact@v8
+      - uses: ./.github/actions/setup-pixi
         with:
-          name: dist-sdist
-          path: sdist
+          environments: build
 
-      - name: Extract source distribution
-        shell: bash
-        run: |
-          mkdir source
-          tar -xzf sdist/*.tar.gz --directory source --strip-components=1
-
-      - uses: PyO3/maturin-action@v1
-        with:
-          command: build
-          working-directory: source
-          args: --release --out dist
-          manylinux: ${{ matrix.manylinux }}
+      - run: pixi run -e build maturin-wheel
 
       - uses: actions/upload-artifact@v7
         with:
           name: dist-wheel-${{ matrix.os }}
-          path: source/dist/
+          path: dist/
           if-no-files-found: error
 
   # All wheels + sdist in one artifact, as published to PyPI.
