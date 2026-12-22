@@ -51,3 +51,13 @@ When updating the elk-rs revision in `rust/Cargo.toml`, update the revision
 and source links in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and the
 copies of the upstream [license](LICENSES/elk-rs/LICENSE) and
 [attribution notice](LICENSES/elk-rs/NOTICE) together.
+
+## Build the package
+
+[Builds and releases](https://github.com/ewoks-kit/.github/blob/main/shared/CONTRIBUTING.md#releasing) are managed though the GitHub CI workflow.
+
+If you need to build the package locally, run the `build` task:
+
+```bash
+pixi run build
+```
